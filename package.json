@@ -1,0 +1,36 @@
+{
+  "name": "dev-agents",
+  "version": "1.0.0",
+  "description": "Multi-agent LangGraph orchestrator (Planner/Coder/Tester) MVP scaffold.",
+  "main": "dist/cli.js",
+  "scripts": {
+    "dev-team": "node scripts/run-cli.js",
+    "dev-team:tsx": "tsx src/cli.ts",
+    "dev-team:ts-node": "ts-node --esm src/cli.ts",
+    "dev-team:dist": "npm run build && node dist/cli.js",
+    "build": "tsc --project tsconfig.json",
+    "test": "echo \"No tests yet\" && exit 0",
+    "lint:check": "npm run lint --if-present",
+    "lint": "eslint . --ext .ts,.tsx",
+    "audit": "npm audit"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@langchain/core": "^0.3.19",
+    "@langchain/langgraph": "^0.2.17",
+    "@langchain/langgraph-checkpoint": "^0.1.1",
+    "@langchain/openai": "^0.3.0",
+    "@types/diff": "^6.0.0",
+    "commander": "^13.1.0",
+    "diff": "^6.0.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.9.1",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.19.1",
+    "typescript": "^5.6.3"
+  }
+}

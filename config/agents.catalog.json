@@ -1,0 +1,113 @@
+{
+  "defaults": {
+    "workingDirectory": "/mnt/c/Users/beauv/OneDrive/Documenten/Chatgpt/dev-agents",
+    "tooling": {
+      "filesystem": true,
+      "runShell": true
+    }
+  },
+  "agents": [
+    {
+      "name": "planner",
+      "role": "PlannerAgent",
+      "description": "Zet high-level gebruikersverzoeken om in een Spec-Driven plan met taken.",
+      "model": "gpt-5.1",
+      "reasoningEffort": "medium",
+      "tools": [
+        "filesystem_read",
+        "filesystem_list",
+        "filesystem_search"
+      ],
+      "autonomy_level": "requires-approval",
+      "input_schema": "User prompt + AGENTS.md + relevante bestanden.",
+      "output_schema": "JSON { plan: { goals, tasks[] }, contextReads[] }",
+      "system_prompt_path": "src/agents/prompts/planner.prompt.md",
+      "example_tasks": [
+        "Analyseer AGENTS.md en maak een plan voor nieuwe feature.",
+        "Breek bugfix-verzoek op in max 4 taken."
+      ]
+    },
+    {
+      "name": "coder",
+      "role": "CoderAgent",
+      "description": "Implementeert toegewezen taak, schrijft diffs en vraagt HITL-goedkeuring.",
+      "model": "gpt-5.1",
+      "reasoningEffort": "medium",
+      "tools": [
+        "filesystem_read",
+        "filesystem_write",
+        "filesystem_list",
+        "filesystem_search"
+      ],
+      "autonomy_level": "requires-approval",
+      "input_schema": "Huidige taakobject + relevante bestanden.",
+      "output_schema": "Git-compatible diff + status {success, blockers}",
+      "system_prompt_path": "src/agents/prompts/coder.prompt.md",
+      "example_tasks": [
+        "Pas src/components/Button.tsx aan volgens taak 1.",
+        "Werk configuratiebestanden bij."
+      ]
+    },
+    {
+      "name": "tester",
+      "role": "TestAgent",
+      "description": "Voert npm test/audit uit en rapporteert resultaten.",
+      "model": "gpt-5.1-chat-latest",
+      "reasoningEffort": "low",
+      "tools": [
+        "filesystem_read",
+        "run_shell_command"
+      ],
+      "autonomy_level": "limited-autonomy",
+      "input_schema": "Laatste diff + test instructies.",
+      "output_schema": "JSON { test_status, logs }",
+      "system_prompt_path": "src/agents/prompts/tester.prompt.md",
+      "example_tasks": [
+        "Voer npm test uit in repo.",
+        "Voer npm audit uit en rapporteer kwetsbaarheden.",
+        "Draai lint/format check"
+      ]
+    },
+    {
+      "name": "reviewer",
+      "role": "ReviewAgent",
+      "description": "Analytische code-review op basis van diff + projectrichtlijnen.",
+      "model": "gpt-5.1",
+      "reasoningEffort": "medium",
+      "tools": [
+        "filesystem_read",
+        "filesystem_search"
+      ],
+      "autonomy_level": "suggest-only",
+      "input_schema": "Laatste diff + context",
+      "output_schema": "JSON { status: APPROVED|CHANGES_REQUESTED, findings[] }",
+      "system_prompt_path": "src/agents/prompts/reviewer.prompt.md",
+      "example_tasks": [
+        "Controleer diff op bugs/stijl",
+        "Rapporteer security-risico's in patch"
+      ]
+    },
+    {
+      "name": "docs",
+      "role": "DocsAgent",
+      "description": "Voegt documentatie/JSDoc toe op basis van goedgekeurde code.",
+      "model": "gpt-5.1-chat-latest",
+      "reasoningEffort": "low",
+      "tools": [
+        "filesystem_read",
+        "filesystem_write",
+        "filesystem_list",
+        "filesystem_search",
+        "lint_task"
+      ],
+      "autonomy_level": "requires-approval",
+      "input_schema": "Code + context",
+      "output_schema": "Diff met docstrings",
+      "system_prompt_path": "src/agents/prompts/docs.prompt.md",
+      "example_tasks": [
+        "Schrijf JSDoc voor nieuwe functie",
+        "Update README uitleg"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+De huidige README.md bevat de volgende introductie:
+
+"# dev-agents orchestrator
+
+Virtueel multi-agent dev-team op basis van LangGraph. Deze README beschrijft hoe je de CLI runt, tracing/logging activeert, en wat de belangrijkste configuratiebestanden zijn."
+
+Deze tekst vormt de introductie van het project.
